@@ -192,15 +192,15 @@ export function TestimonialsMarquee() {
           -webkit-mask-image: linear-gradient(
             to right,
             transparent,
-            #000 8%,
-            #000 92%,
+            #000 10%,
+            #000 90%,
             transparent
           );
           mask-image: linear-gradient(
             to right,
             transparent,
-            #000 8%,
-            #000 92%,
+            #000 10%,
+            #000 90%,
             transparent
           );
         }
@@ -211,11 +211,11 @@ export function TestimonialsMarquee() {
         }
 
         .testimonial-scroll-left {
-          animation: testimonialLeft 36s linear infinite;
+          animation: testimonialLeft 72s linear infinite;
         }
 
         .testimonial-scroll-right {
-          animation: testimonialRight 38s linear infinite;
+          animation: testimonialRight 76s linear infinite;
         }
 
         .testimonial-mask:hover .testimonial-track,

@@ -66,7 +66,7 @@ function ProjectCard({
 
     const timer = window.setInterval(() => {
       goNext();
-    }, 3800);
+    }, 2000);
 
     return () => window.clearInterval(timer);
   }, [hasMultiple, paused, goNext]);
@@ -134,7 +134,7 @@ function ProjectCard({
       className="sticky origin-top transition-transform duration-150 ease-out will-change-transform"
     >
       <article className="group grid grid-cols-1 items-center gap-7 rounded-[24px] border border-[#26322e] bg-[#111a16] p-6 shadow-[0_-18px_45px_-18px_rgba(0,0,0,0.85),0_20px_50px_-24px_rgba(61,220,151,0.18)] transition-colors duration-300 hover:border-[#3ddc97]/45 sm:p-8 lg:grid-cols-12 lg:gap-8">
-        {/* Left: 16:9 Continuous Auto-Sliding Image Carousel */}
+        {/* Left: 16:9 Right-Scrolling Auto-Carousel (2s interval) */}
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -146,21 +146,26 @@ function ProjectCard({
         >
           <div
             className="flex h-full w-full transition-transform duration-700 ease-out will-change-transform"
-            style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+            style={{
+              transform: `translateX(-${(slides.length - 1 - activeSlide) * 100}%)`,
+            }}
           >
-            {slides.map((src, slideIdx) => (
-              <div
-                key={`${src}-${slideIdx}`}
-                className="relative h-full w-full shrink-0"
-              >
-                <Image
-                  src={src}
-                  alt={`${project.title} screenshot ${slideIdx + 1}`}
-                  fill
-                  className="object-contain p-1"
-                />
-              </div>
-            ))}
+            {[...slides].reverse().map((src, revIdx) => {
+              const originalIdx = slides.length - 1 - revIdx;
+              return (
+                <div
+                  key={`${src}-${originalIdx}`}
+                  className="relative h-full w-full shrink-0"
+                >
+                  <Image
+                    src={src}
+                    alt={`${project.title} screenshot ${originalIdx + 1}`}
+                    fill
+                    className="object-contain p-1"
+                  />
+                </div>
+              );
+            })}
           </div>
 
           {hasMultiple && (

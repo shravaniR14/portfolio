@@ -66,12 +66,14 @@ export async function getPortfolioData(): Promise<PortfolioData> {
     }
 
     if (!projectsRes.error && projectsRes.data && projectsRes.data.length > 0) {
-      projects = (projectsRes.data as ProjectItem[]).map((project) => {
+      const dbProjects = (projectsRes.data as ProjectItem[]).map((project) => {
         const fallbackMatch = FALLBACK_PROJECTS.find(
           (f) => f.title.toLowerCase() === project.title.toLowerCase()
         );
         return {
           ...project,
+          description: fallbackMatch?.description ?? project.description,
+          tech_stack: fallbackMatch?.tech_stack ?? project.tech_stack,
           images:
             project.images && project.images.length > 0
               ? project.images
@@ -82,6 +84,19 @@ export async function getPortfolioData(): Promise<PortfolioData> {
             "90%+ Accuracy",
         };
       });
+
+      const missingFallbackProjects = FALLBACK_PROJECTS.filter(
+        (fallbackProj) =>
+          !dbProjects.some(
+            (dbProj) =>
+              dbProj.title.toLowerCase() === fallbackProj.title.toLowerCase() ||
+              dbProj.project_url === fallbackProj.project_url
+          )
+      );
+
+      projects = [...dbProjects, ...missingFallbackProjects].sort(
+        (a, b) => a.sort_order - b.sort_order
+      );
     }
 
     if (
