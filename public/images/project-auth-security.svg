@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#070B0A" />
+  <circle cx="320" cy="180" r="145" fill="#3ddc97" fill-opacity="0.05" />
+  <circle cx="320" cy="180" r="98" stroke="#3ddc97" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6" />
+  <path d="M120 110 H245 M120 180 H215 M120 250 H245 M395 110 H520 M425 180 H520 M395 250 H520" stroke="#1E352B" stroke-width="2" stroke-linecap="round" />
+  <rect x="44" y="84" width="136" height="52" rx="12" fill="#111a16" stroke="#26322e" stroke-width="1.5" />
+  <text x="112" y="114" text-anchor="middle" fill="#3ddc97" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Mobile OTP</text>
+  <rect x="44" y="224" width="136" height="52" rx="12" fill="#111a16" stroke="#26322e" stroke-width="1.5" />
+  <text x="112" y="254" text-anchor="middle" fill="#c9d6d0" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Email OTP</text>
+  <rect x="460" y="84" width="136" height="52" rx="12" fill="#111a16" stroke="#26322e" stroke-width="1.5" />
+  <text x="528" y="114" text-anchor="middle" fill="#3ddc97" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Google OAuth</text>
+  <rect x="460" y="224" width="136" height="52" rx="12" fill="#111a16" stroke="#26322e" stroke-width="1.5" />
+  <text x="528" y="254" text-anchor="middle" fill="#c9d6d0" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Postgres RLS</text>
+  <path d="M320 96 L384 122 V176 C384 220 356 254 320 268 C284 254 256 220 256 176 V122 L320 96 Z" fill="#111a16" stroke="#3ddc97" stroke-width="2.5" />
+  <rect x="298" y="172" width="44" height="34" rx="7" fill="#173325" stroke="#3ddc97" stroke-width="2" />
+  <path d="M308 172 V160 C308 153.4 313.4 148 320 148 C326.6 148 332 153.4 332 160 V172" stroke="#3ddc97" stroke-width="2.2" stroke-linecap="round" />
+  <circle cx="320" cy="189" r="3.5" fill="#3ddc97" />
+</svg>
